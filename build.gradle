@@ -3,6 +3,8 @@ plugins {
     id 'war'
     id 'org.springframework.boot' version '3.5.9'
     id 'io.spring.dependency-management' version '1.1.7'
+
+    id 'com.github.node-gradle.node' version '7.0.1'
 }
 
 group = 'dogy'
@@ -15,6 +17,14 @@ java {
     }
 }
 
+configurations {
+    // Исключаем стандартный логгер Spring Boot, чтобы не конфликтовать с WildFly
+    all {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+    }
+}
+
+
 repositories {
     mavenCentral()
 }
@@ -22,10 +32,45 @@ repositories {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
+
+    implementation 'org.slf4j:slf4j-api'
+
+
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-tasks.named('test') {
-    useJUnitPlatform()
+// Настройка Node.js плагина
+node {
+    download = true
+    version = "20.17.0"
+    nodeProjectDir = file("${projectDir}/frontend")
+}
+
+// Задача по сборке Angular
+def buildAngular = tasks.register('buildAngular', NpmTask) {
+    dependsOn npmInstall
+    args = ['run', 'build']
+
+    // Указываем Gradle, где искать результат (для кеширования)
+    inputs.dir(file("${projectDir}/frontend/src"))
+    outputs.dir(file("${projectDir}/frontend/dist/frontend/browser"))
+}
+
+// Копируем билд Angular в static ресурсы перед сборкой Java
+processResources {
+    dependsOn buildAngular
+    from("${projectDir}/frontend/dist/frontend/browser") {
+        into "static"
+    }
+}
+
+// Настройка сборки WAR файла
+war {
+    archiveFileName = 'ROOT.war'
+}
+
+// Spring Boot WAR конфигурация
+bootWar {
+    archiveFileName = 'ROOT.war'
 }
