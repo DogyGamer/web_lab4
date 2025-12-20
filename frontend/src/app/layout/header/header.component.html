@@ -1,0 +1,27 @@
+<p-toolbar class="navbar-container">
+    <div class="p-toolbar-group-start">
+        <div class="user-meta">
+            <span class="user-meta__name">Pluyshchev Alexandr</span>
+
+            <!-- Используем Chip для группы -->
+            <p-chip label="P3213" class="user-meta__group-chip"></p-chip>
+
+            <span class="user-meta__variant">
+                v. <span class="variant-code">1748</span>
+            </span>
+        </div>
+    </div>
+
+    <div class="p-toolbar-group-end">
+        <!-- Используем pButton для ссылки -->
+        <a href="https://github.com/DogyGamer" target="_blank" class="no-underline">
+            <p-button
+                    label="My Github"
+                    icon="pi pi-github"
+                    [outlined]="true"
+                    severity="secondary"
+                    class="github-btn">
+            </p-button>
+        </a>
+    </div>
+</p-toolbar>
