@@ -1,0 +1,39 @@
+@import "../../styles/variables.less";
+
+.container {
+    .v-stack {
+        .desktop({
+            gap: 4rem;
+        });
+        .tablet({
+            gap: 3rem;
+        });
+
+        .mobile({
+
+            gap: 2rem;
+        });
+    }
+    .h-stack {
+
+        .tablet({
+           display: flex;
+           width: 100%;
+           justify-content: center !important;
+           flex-direction: column;
+           gap: 3rem;
+       });
+
+        .mobile({
+            display: flex;
+            width: 100%;
+            justify-content: center !important;
+            flex-direction: column;
+            gap: 2rem;
+        });
+    }
+}
+
+.table-container {
+    width: 100%;
+};

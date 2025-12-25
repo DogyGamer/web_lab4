@@ -1,0 +1,61 @@
+<fieldset>
+    <legend>Установка параметров</legend>
+        <div class="field-group">
+            <span class="p-float-label p-input-icon-left w-full">
+                <label for="x">Введите X:</label>
+                <input pInputText id="x"
+                       type="text"
+                       [(ngModel)]="x"
+                       [class.ng-invalid]="fieldErrors['x']"
+                       [class.ng-dirty]="fieldErrors['x']"
+                       (blur)="onXBlur()"
+                       (keyup.enter)="onSubmit()"
+                       class="w-full input"  />
+            </span>
+            <small class="p-error block mt-1" *ngIf="fieldErrors['x']">
+                {{ fieldErrors['x'] }}
+            </small>
+        </div>
+        <div class="field-group">
+            <span class="p-float-label p-input-icon-left w-full">
+                <label for="y">Введите Y:</label>
+                <input pInputText id="y"
+                       type="text"
+                       [(ngModel)]="y"
+                       [class.ng-invalid]="fieldErrors['y']"
+                       [class.ng-dirty]="fieldErrors['y']"
+                       (blur)="onYBlur()"
+                       (keyup.enter)="onSubmit()"
+                       class="w-full input"  />
+            </span>
+            <small class="p-error block mt-1" *ngIf="fieldErrors['y']">
+                {{ fieldErrors['y'] }}
+            </small>
+        </div>
+        <div class="field-group">
+            <span class="p-float-label p-input-icon-left w-full">
+                <label for="r">Введите R:</label>
+                <input pInputText id="r"
+                       type="text"
+                       [(ngModel)]="r"
+                       [class.ng-invalid]="fieldErrors['r']"
+                       [class.ng-dirty]="fieldErrors['r']"
+                       (ngModelChange)="onRChange()"
+                       (blur)="onRBlur()"
+                       (keyup.enter)="onSubmit()"
+                       class="w-full input"  />
+            </span>
+            <small class="p-error block mt-1" *ngIf="fieldErrors['r']">
+                {{ fieldErrors['r'] }}
+            </small>
+        </div>
+    <div class="error-wrapper" *ngIf="errorMessage">
+        <i class="pi pi-exclamation-circle"></i>
+        <a>{{ errorMessage }}</a>
+    </div>
+    <p-button
+        label="Отправить"
+        (onClick)="onSubmit()"
+        styleClass="btn-secondary btn-submit">
+    </p-button>
+</fieldset>

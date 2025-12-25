@@ -1,7 +1,9 @@
-<app-header />
+<div class="app-wrapper">
+    <header class="app-header">
+        <app-header></app-header>
+    </header>
 
-<main>
-    <p>Hello from main inside layout</p>
-    <!-- Место, куда будут рендериться страницы -->
-    <router-outlet></router-outlet>
-</main>
+    <main class="app-content">
+        <router-outlet></router-outlet>
+    </main>
+</div>

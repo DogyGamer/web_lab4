@@ -2,6 +2,17 @@
 @screen-desktop: 1177px;
 @screen-tablet:  798px;
 
+.desktop(@rules) {
+    @media (min-width: @screen-desktop) { @rules(); }
+}
+
+.tablet(@rules) {
+    @media (min-width: @screen-tablet) and (max-width: (@screen-desktop - 1)) { @rules(); }
+}
+
+.mobile(@rules) {
+    @media (max-width: (@screen-tablet - 1)) { @rules(); }
+}
 // ==========================================
 // БАЗОВАЯ ПАЛИТРА (Brand Colors)
 // ==========================================
@@ -12,10 +23,11 @@
 @brand-link:       #51e2f5; // Голубой
 @brand-error:      #FF6961; // Красный пастель
 @brand-bg:         #edf7f6; // Фон страницы
+@brand-primary-dark: #6e545a;
+@brand-navy:         #2c4a52;
+@brand-pink-vibrant: #e88fa1;
 
-// ==========================================
-// ФУНКЦИОНАЛЬНЫЕ РОЛИ (Semantic Mapping)
-// ==========================================
+@white : #ffffff;
 
 // Состояния фона
 @bg-page:          @brand-bg;
@@ -34,6 +46,9 @@
 @border-color:     @brand-highlight;
 @border-active:    @brand-accent;
 @shadow-color:     rgba(0, 0, 0, 0.15);
+
+@shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+@shadow-md: 0 4px 12px rgba(0,0,0,0.15);
 
 @border-radius-base: 6px;
 @transition-speed: 0.3s;

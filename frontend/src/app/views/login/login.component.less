@@ -1,0 +1,147 @@
+@import "../../styles/variables.less";
+
+:host {
+    display: block;
+}
+
+.login-inputs {
+    width: 100%;
+}
+
+
+.login-page {
+    height: 100vh - 20px;
+    background-color: @brand-bg;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .login-wrapper {
+        .mobile({
+            width: 95vw;
+        });
+        .tablet({
+            width: 70vw;
+        });
+        .desktop({
+            width: 50vw;
+        });
+
+        padding: 1rem 3rem;
+        .mobile({
+            padding: 1rem 1.5rem;
+        });
+
+        legend {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: @brand-primary-dark;
+        }
+
+        .auth-buttons {
+            display: flex;
+            flex-direction: row;
+            gap: 1rem;
+        }
+    }
+}
+
+// Контейнер карточки
+::ng-deep .login-card {
+    .p-card {
+        background-color: @brand-primary-dark; // Темный фон из палитры
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid fade(@brand-primary, 30%);
+        box-shadow: @shadow-md;
+    }
+
+    .p-card-body {
+        padding: 2.5rem 2rem;
+    }
+}
+
+// Шапка (светло-розовая)
+.login-header {
+    background-color: @brand-primary;
+    padding: 1.5rem;
+    text-align: center;
+    color: @brand-accent;
+
+    h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 700;
+    }
+}
+
+// Поля ввода
+.login-fields {
+    margin-bottom: 2rem;
+    column-gap: 20px;
+    ::ng-deep {
+        .p-float-label {
+            display: block; // Форсируем блочность
+
+            input {
+                background: fade(@brand-primary, 20%) !important;
+                border: 1px solid @brand-highlight !important;
+                color: @white !important;
+                height: 3rem;
+
+            }
+
+            label {
+                left: 2.5rem !important;
+                color: @brand-accent;
+            }
+
+            // Когда поле в фокусе или заполнено
+
+            .input {
+                background: @brand-primary !important;
+                border-color: @brand-highlight !important;
+                color: @brand-accent !important;
+            }
+
+            .input:enabled:focus {
+                background: @brand-success !important;
+                border-color: @brand-accent !important;
+                box-shadow: 0 0 0 0.2rem fade(@brand-accent, 25%) !important;
+            }
+        }
+    }
+}
+
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    min-height: 4.5rem;
+}
+
+.p-error {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: @brand-error !important;
+    padding-bottom: 1rem;
+}
+
+
+.error-wrapper {
+    padding: 1rem;
+    border-radius: @border-radius-base;
+    border: 2px solid fade(@brand-error, 70%);
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    text-align: center;
+    color: @brand-error !important;
+    margin-top: 2rem;
+
+}
+

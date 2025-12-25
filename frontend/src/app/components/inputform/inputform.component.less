@@ -1,0 +1,17 @@
+@import "../../styles/variables.less";
+fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+
+::ng-deep .btn-submit {
+    .tablet({
+        width: 50%;
+    });
+
+    .mobile({
+        width: 100%;
+    })
+}

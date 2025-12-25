@@ -5,6 +5,9 @@ import { routes } from './app.routes';
 
 import { providePrimeNG } from 'primeng/config';
 import Lara from '@primeuix/themes/lara';
+import {provideHttpClient, withInterceptors, withXsrfConfiguration} from "@angular/common/http";
+import {sessionInterceptor} from "./interceptors/session.interceptor";
+import {errorInterceptor} from "./interceptors/error.interceptor";
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,6 +17,13 @@ export const appConfig: ApplicationConfig = {
             theme: {
               preset: Lara
             }
-        })
+        }),
+      provideHttpClient(
+          withInterceptors([sessionInterceptor, errorInterceptor]),
+          withXsrfConfiguration({
+              cookieName: 'XSRF-TOKEN',
+              headerName: 'X-XSRF-TOKEN'
+          })
+      )
   ]
 };

@@ -1,27 +1,34 @@
 <p-toolbar class="navbar-container">
     <div class="p-toolbar-group-start">
-        <div class="user-meta">
-            <span class="user-meta__name">Pluyshchev Alexandr</span>
-
-            <!-- Используем Chip для группы -->
-            <p-chip label="P3213" class="user-meta__group-chip"></p-chip>
-
-            <span class="user-meta__variant">
-                v. <span class="variant-code">1748</span>
-            </span>
+        <div class="navbar__info">
+            <span class="user-name">Плющев Александр</span>
+            <p-chip class="hide-on-media" label="P3213" icon="pi pi-users"></p-chip>
+            <span class="hide-on-media variant-tag">v. <span class="code">1748</span></span>
         </div>
     </div>
 
     <div class="p-toolbar-group-end">
-        <!-- Используем pButton для ссылки -->
-        <a href="https://github.com/DogyGamer" target="_blank" class="no-underline">
+
+        <div class="auth-section" *ngIf="auth.isLoggedIn()">
+            <div class="user-profile">
+                <i class="pi pi-user"></i>
+                <span class="current-user">{{  auth.username() }}</span>
+            </div>
+
             <p-button
-                    label="My Github"
-                    icon="pi pi-github"
-                    [outlined]="true"
-                    severity="secondary"
-                    class="github-btn">
+                    icon="pi pi-sign-out"
+                    (onClick)="auth.logout()"
+                    [rounded]="true"
+                    [text]="true"
+                    severity="danger"
+                    pTooltip="Выйти из системы"
+                    styleClass="logout-button"
+            >
             </p-button>
+        </div>
+
+        <a *ngIf="!auth.isLoggedIn()" href="https://github.com/DogyGamer" target="_blank" class="no-underline">
+            <p-button label="Мой GitHub" icon="pi pi-github" [outlined]="true"></p-button>
         </a>
     </div>
 </p-toolbar>

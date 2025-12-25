@@ -1,0 +1,76 @@
+@import "src/app/styles/variables.less";
+
+.table-container {
+    background: @white;
+    border-radius: 12px;
+    box-shadow: @shadow-md;
+    overflow: hidden;
+    border: 1px solid fade(@brand-primary, 20%);
+}
+
+::ng-deep {
+    .p-datatable .p-datatable-thead > tr > th {
+        background-color: @brand-primary !important;
+        color: @brand-accent !important;
+        font-weight: 600;
+        border-color: fade(@brand-accent, 20%) !important;
+        padding: 1rem;
+    }
+
+
+    .p-datatable .p-datatable-tbody > tr {
+        background-color: @white;
+        color: @brand-primary-dark;
+
+        &.p-highlight {
+            background-color: fade(@brand-accent, 10%);
+        }
+    }
+
+    .p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
+        background-color: @brand-bg;
+    }
+
+    .p-sortable-column .p-sort-icon {
+        color: @brand-accent !important;
+    }
+}
+
+::ng-deep .clear-button {
+    color: @brand-error !important;
+    border-color: @brand-error !important;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    margin-top: 0.5rem;
+    margin-right: 0.5rem;
+
+    &:hover {
+        color: darken(@brand-accent, 10%);
+    }
+}
+
+.execution-time {
+    //font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    color: @brand-success;
+}
+
+// Адаптивность: на мобилках скрываем лишнее или форматируем
+.mobile({
+    .table-container {
+        border-radius: 0;
+        box-shadow: none;
+    }
+});
+
+.p-column-title {
+    .desktop({
+        display: none;
+    });
+    .tablet({
+        display: none;
+    });
+    .mobile({
+        display: block;
+    })
+}

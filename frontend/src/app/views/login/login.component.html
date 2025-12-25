@@ -1,1 +1,58 @@
-<p>login works!</p>
+<div class="login-page">
+    <fieldset class="login-wrapper">
+        <legend class="login-legend">Авторизация</legend>
+            <div class="v-stack">
+                <div class="login-inputs">
+                    <div class="field-group">
+                        <span class="p-float-label p-input-icon-left w-full">
+                            <label for="username">Логин</label>
+                            <input pInputText id="username"
+                                   [(ngModel)]="username"
+                                   [class.ng-invalid]="fieldErrors['username']"
+                                   [class.ng-dirty]="fieldErrors['username']"
+                                   (keyup.enter)="onLogin()"
+                                   class="w-full input" />
+                        </span>
+                        <small class="p-error block mt-1" *ngIf="fieldErrors['username']">
+                                {{ fieldErrors['username'] }}
+                        </small>
+                    </div>
+                    <div class="field-group">
+                        <span class="p-float-label p-input-icon-left w-full">
+                            <label for="password">Пароль</label>
+                            <input pInputText id="password"
+                                   type="password"
+                                   [(ngModel)]="password"
+                                   [class.ng-invalid]="fieldErrors['password']"
+                                   [class.ng-dirty]="fieldErrors['password']"
+                                   (keyup.enter)="onLogin()"
+                                   class="w-full input"  />
+                        </span>
+                        <small class="p-error block mt-1" *ngIf="fieldErrors['password']">
+                            {{ fieldErrors['password'] }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <div class=" auth-buttons">
+                <p-button
+                        label="Войти"
+                        (onClick)="onLogin()"
+                        [loading]="loading"
+                        styleClass="btn-primary">
+                </p-button>
+                <p-button
+                        label="Регистрация"
+                        (onClick)="onRegister()"
+                        [outlined]="true"
+                        severity="secondary"
+                        styleClass="btn-secondary"
+                >
+                </p-button>
+            </div>
+            <div class="error-wrapper" *ngIf="errorMessage">
+                <i class="pi pi-exclamation-circle"></i>
+                <a>{{ errorMessage }}</a>
+            </div>
+    </fieldset>
+</div>

@@ -1,0 +1,64 @@
+ <fieldset>
+     <legend>История попаданий</legend>
+<div class="table-container card">
+    <p-table
+            [value]="pointService.history()"
+            [scrollable]="true"
+            scrollHeight="400px"
+            styleClass="p-datatable-striped p-datatable-gridlines"
+            [responsiveLayout]="'stack'"
+            [breakpoint]="'798px'">
+
+        <ng-template pTemplate="header">
+            <tr>
+                <th pSortableColumn="x">X <p-sortIcon field="x"></p-sortIcon></th>
+                <th pSortableColumn="y">Y <p-sortIcon field="y"></p-sortIcon></th>
+                <th pSortableColumn="r">R <p-sortIcon field="r"></p-sortIcon></th>
+                <th>Результат</th>
+                <th pSortableColumn="timestamp">Дата запроса <p-sortIcon field="timestamp"></p-sortIcon></th>
+                <th>Время выполнения</th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-point>
+            <tr>
+                <td><span class="p-column-title">X</span>{{ point.x }}</td>
+                <td><span class="p-column-title">Y</span>{{ point.y }}</td>
+                <td><span class="p-column-title">R</span>{{ point.r }}</td>
+                <td>
+                    <span class="p-column-title">Результат</span>
+                    <!-- Используем p-tag для красивого отображения статуса -->
+                    <p-tag
+                            [severity]="point.hit ? 'success' : 'danger'"
+                            [value]="point.hit ? 'ПОПАЛ' : 'МИМО'"
+                            [rounded]="true">
+                    </p-tag>
+                </td>
+                <td><span class="p-column-title">Дата</span>{{ point.timestamp }}</td>
+                <td>
+                    <span class="p-column-title">Исполнение</span>
+                    <span class="execution-time">{{ point.executionTime }} нс</span>
+                </td>
+            </tr>
+        </ng-template>
+
+        <!-- Сообщение, если история пуста -->
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="6" class="text-center p-4">История запросов пуста.</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+     <p-button
+             label="Очистить"
+             icon="pi pi-trash"
+             (onClick)="onClearHistory()"
+             class="flex-1 btn-secondary"
+             [outlined]="true"
+             severity="secondary"
+             styleClass="clear-button"
+     >
+
+     </p-button>
+    </fieldset>

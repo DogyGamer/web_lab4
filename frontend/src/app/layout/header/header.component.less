@@ -5,108 +5,97 @@
     width: 100%;
 }
 
-// Переопределяем стандартный стиль Toolbar от PrimeNG
-::ng-deep .navbar-container.p-toolbar {
-    background-color: @brand-primary;
-    border: none;
-    border-radius: 0;
-    padding: 1rem 2rem;
-    box-shadow: 0 2px 10px @shadow-color;
+::ng-deep .logout-button {
+    color: @brand-accent !important;
+    background-color: @brand-accent;
+    border: 2px solid @brand-accent !important;
 }
 
-.user-meta {
+::ng-deep .p-chip {
+    background-color: @brand-success !important;
+    color: @brand-accent !important;
+}
+
+// Базовая настройка Toolbar (общая для всех)
+::ng-deep .navbar-container .p-toolbar {
+    background-color: @brand-primary !important;
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 2px 10px @shadow-color;
+    display: flex;
+}
+
+.navbar__info {
     display: flex;
     align-items: center;
     color: @brand-accent;
-    gap: 1.5rem;
-
-    &__name {
-        font-weight: 600;
-        font-size: 1.1rem;
-    }
-
-    // Стилизуем Chip внутри мета-данных
-    &__group-chip {
-        ::ng-deep .p-chip {
-            background-color: fade(@brand-accent, 20%);
-            color: @brand-accent;
-            border: 1px solid fade(@brand-accent, 40%);
-        }
-    }
-
-    &__variant {
-        font-style: italic;
-        .variant-code {
-            color: @brand-highlight;
-            font-weight: bold;
-        }
-    }
+    .user-name { font-weight: bold; }
+    .variant-tag .code { color: @brand-accent; font-weight: bold; }
 }
 
-// Стилизация кнопки GitHub (PrimeNG Button)
-.github-btn {
-    ::ng-deep .p-button.p-button-outlined {
+.auth-section {
+    display: flex;
+    align-items: center;
+
+    .user-profile {
+        display: flex;
+        align-items: center;
         color: @brand-accent;
-        border-color: @brand-accent;
-
-        &:hover {
-            background: @brand-accent;
-            color: @brand-primary;
-            border-color: @brand-accent;
-        }
+        background: @brand-success;
+        border-radius: 20px;
+        i { font-size: 1.2rem; }
+        padding: 10px 12px;
     }
 }
 
-/* ========================================
-   АДАПТИВНОСТЬ (Breakpoints)
-   ======================================== */
 
-// 1. ДЕКСКИЙ (>= 1177px)
-@media (min-width: @screen-desktop) {
-    .user-meta {
-        flex-direction: row;
-        gap: 2rem;
-    }
-}
 
-// 2. ПЛАНШЕТНЫЙ (798px <= width < 1177px)
-@media (min-width: @screen-tablet) and (max-width: (@screen-desktop - 1)) {
+.desktop({
     ::ng-deep .navbar-container.p-toolbar {
-        padding: 0.75rem 1rem;
+        padding: 0.75rem 2.5rem;
     }
-    .user-meta {
+    .navbar__info { gap: 1.5rem; }
+    .auth-section { gap: 1rem; }
+    .user-profile {gap: 0.8rem; }
+});
+
+.tablet({
+    ::ng-deep .navbar-container.p-toolbar {
+        padding: 0.5rem 1rem;
+    }
+
+    .navbar__info { gap: 0.8rem; font-size: 0.9rem; }
+    .auth-section { gap: 0.5rem; }
+    .user-profile {gap: 0.4rem; }
+});
+
+.mobile({
+    ::ng-deep .navbar-container .p-toolbar {
+        justify-content: center;
+        padding: 1rem 0.5rem;
         gap: 1rem;
-        font-size: 0.95rem;
-    }
-}
 
-// 3. МОБИЛЬНЫЙ (< 798px)
-@media (max-width: (@screen-tablet - 1)) {
-    ::ng-deep .navbar-container.p-toolbar {
-        // Переводим toolbar в вертикальный режим
         .p-toolbar-group-start, .p-toolbar-group-end {
-            width: 100%;
+            justify-content: space-between;
+        }
+    }
+    .user-name { display: none; }
+    .navbar__info {
+        display: none;
+    }
+
+    .auth-section {
+        gap: 0.8rem;
+        ;
+        display: flex;
+        justify-content: space-between !important;
+
+        .user-profile {
             justify-content: center;
+            padding: 0.5rem;
         }
-        flex-direction: column;
-        gap: 1rem;
     }
-
-    .user-meta {
-        flex-direction: column; // Элементы инфо друг под другом
-        gap: 0.5rem;
-        text-align: center;
-    }
-
-    .github-btn {
+    .p-toolbar-group-end {
         width: 100%;
-        ::ng-deep .p-button {
-            width: 100%; // Кнопка на всю ширину экрана
-        }
     }
-}
-
-// Утилита для скрытия подчеркивания ссылки
-.no-underline {
-    text-decoration: none;
-}
+});
